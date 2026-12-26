@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Firas Ben Dhaou — Accueil</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="index.html">Firas Ben Dhaou</a>
+      <nav aria-label="Navigation principale">
+        <ul>
+          <li><a class="active" href="index.html">Accueil</a></li>
+          <li><a href="parcours.html">Parcours</a></li>
+          <li><a href="competences.html">Compétences</a></li>
+          <li><a href="projets.html">Projets</a></li>
+          <li><a href="evenements.html">Événements</a></li>
+          <li><a href="vie-etudiante.html">Vie étudiante</a></li>
+          <li><a href="quiz.html">Quiz</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">01 / Profil — Sfax, Tunisie</p>
+        <h1>Firas Ben Dhaou</h1>
+        <p class="hero-lead">
+          Élève ingénieur en 1ère année Génie Informatique à l’Institut International de Technologie (IIT),
+          issu des classes préparatoires MP. Curieux et rigoureux, je relie algorithmique, développement web,
+          bases de données et systèmes embarqués.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="projets.html">Explorer mes projets</a>
+          <a class="btn btn-outline" href="quiz.html">Lancer le quiz</a>
+        </div>
+      </div>
+
+      <figure class="hero-media">
+        <div class="photo-drawer" id="tiroirPhoto">
+          <div class="drawer-secret" aria-hidden="true" id="boiteCachee">
+            <p class="secret-tag">Accès caché</p>
+            <a href="surprise.html" class="secret-link">Ouvrir l’espace nocturne 1 →</a>
+            <a href="mazerunner.html" class="secret-link">Ouvrir l’espace nocturne 2 →</a>
+          </div>
+
+          <button
+            type="button"
+            class="photo-trigger"
+            id="boutonPhoto"
+            aria-expanded="false"
+            aria-controls="boiteCachee"
+            aria-label="Déplacer la photo pour révéler le raccourci caché"
+          >
+            <span class="photo-wrap">
+              <span class="photo-frame">
+                <img
+                  src="images/accueil.png"
+                  alt="Bureau d'ingénieur avec ordinateur portable, cahier de notes et carte électronique"
+                >
+              </span>
+            </span>
+          </button>
+        </div>
+        <figcaption class="photo-caption">Cliquer pour Ouvrir</figcaption>
+      </figure>
+    </section>
+
+    <section class="ribbon" aria-label="Repères clés">
+      <div class="ribbon-item">
+        <span class="ribbon-label">Formation</span>
+        <span class="ribbon-value">1ère GI · IIT Sfax</span>
+      </div>
+      <div class="ribbon-item">
+        <span class="ribbon-label">Socle</span>
+        <span class="ribbon-value">Prépa MP (2024–2026)</span>
+      </div>
+      <div class="ribbon-item">
+        <span class="ribbon-label">Spécialisation visée</span>
+        <span class="ribbon-value">Réseaux &amp; Cybersécurité</span>
+      </div>
+      <div class="ribbon-item">
+        <span class="ribbon-label">Objectif actuel</span>
+        <span class="ribbon-value"><a href="parcours.html#stages">Stage d’initiation</a></span>
+      </div>
+    </section>
+
+    <section class="editorial-layout">
+      <div>
+        <article class="panel">
+          <h2><span class="section-num">02</span>En un coup d’œil</h2>
+          <ul class="clean-list">
+            <li><strong>Langages &amp; Web :</strong> Python, C, JavaScript, HTML5, CSS3</li>
+            <li><strong>Bases de données :</strong> SQL, Oracle Database</li>
+            <li><strong>Outils &amp; Embarqué :</strong> VS Code, PlatformIO, SolidWorks</li>
+            <li><strong>Certifications :</strong> Scrum (SFC, SODFC), Six Sigma Yellow Belt, SMstudy</li>
+          </ul>
+        </article>
+
+        <article class="panel">
+          <h2><span class="section-num">03</span>Du théorique au concret</h2>
+          <p>
+            Après deux années de préparation scientifique intensive, j’aborde le cycle ingénieur avec une
+            volonté claire : transformer chaque notion de cours en réalisation vérifiable — qu’il s’agisse
+            d’interfaces web structurées, de modèles relationnels ou de robotique embarquée.
+          </p>
+        </article>
+      </div>
+
+      <aside class="sticky-aside">
+        <div class="panel aside-highlight carte-contact">
+          <h2><span class="section-num">04</span>Contact direct</h2>
+          <p><strong>Email :</strong><br><a href="mailto:bendhaoufiras01@gmail.com">bendhaoufiras01@gmail.com</a></p>
+          <p><strong>Téléphone :</strong><br>+216 95 092 418</p>
+          <p><strong>LinkedIn :</strong><br><a href="https://www.linkedin.com/in/ben-dhaou-firas" target="_blank" rel="noopener">linkedin.com/in/ben-dhaou-firas</a></p>
+          <a class="btn btn-block" href="contact.html">Envoyer un message</a>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Firas Ben Dhaou GI1</p>
+  </footer>
+</body>
+</html>

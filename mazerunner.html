@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>MazeRunner · Oscilloscope &amp; Banc Embarqué</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/mazerunner.css">
+</head>
+<body>
+  <div class="lab-backdrop" aria-hidden="true"></div>
+
+  <main class="instrument-wrap">
+    <article class="chassis" aria-labelledby="instTitle">
+      <div class="screw tl" aria-hidden="true"></div>
+      <div class="screw tr" aria-hidden="true"></div>
+      <div class="screw bl" aria-hidden="true"></div>
+      <div class="screw br" aria-hidden="true"></div>
+
+      <header class="chassis-top">
+        <div class="meta-bar">
+          <span class="chip-code">BOARD · MR-ESP32-REV04</span>
+          <span class="chip-bus">ADC 12-BIT · PWM 25 kHz · 2S Li-Ion</span>
+        </div>
+        <div class="title-row">
+          <div>
+            <p class="kicker">Systèmes embarqués &amp; robotique autonome</p>
+            <h1 id="instTitle">MAZERUNNER</h1>
+          </div>
+          <div class="mode-switch" role="group" aria-label="Profil d'acquisition">
+            <button type="button" class="mode-btn is-active" data-mode="idle">Veille</button>
+            <button type="button" class="mode-btn" data-mode="calib">Cal IR</button>
+            <button type="button" class="mode-btn" data-mode="run">Run</button>
+          </div>
+        </div>
+      </header>
+
+      <section class="scope-bay" aria-label="Oscilloscope et barrette IR">
+        <div class="scope-head">
+          <span class="scope-label">CH-A · Erreur de ligne (DAR-02-D21)</span>
+          <span class="scope-readout" id="scopeStatus">LOCK · 200 Hz</span>
+        </div>
+        <canvas id="scopeCanvas" width="760" height="170" aria-label="Courbe d'erreur et signal PWM"></canvas>
+
+        <div class="ir-strip" id="irStrip">
+          <div class="ir-pod" data-i="0"><span>IR0</span><div class="bar"><i style="--v:18%"></i></div><em id="irv0">0.18</em></div>
+          <div class="ir-pod" data-i="1"><span>IR1</span><div class="bar"><i style="--v:34%"></i></div><em id="irv1">0.34</em></div>
+          <div class="ir-pod is-active" data-i="2"><span>IR2</span><div class="bar"><i style="--v:94%"></i></div><em id="irv2">0.94</em></div>
+          <div class="ir-pod" data-i="3"><span>IR3</span><div class="bar"><i style="--v:29%"></i></div><em id="irv3">0.29</em></div>
+          <div class="ir-pod" data-i="4"><span>IR4</span><div class="bar"><i style="--v:16%"></i></div><em id="irv4">0.16</em></div>
+        </div>
+      </section>
+
+      <section class="readouts" aria-label="Mesures critiques">
+        <div class="gauge">
+          <span class="g-label">PACK 2S 18650</span>
+          <strong class="g-val tabular" id="packVolt">7.86 V</strong>
+          <div class="g-track"><span id="packBar" style="width:76%"></span></div>
+        </div>
+        <div class="gauge">
+          <span class="g-label">TB6612FNG · DUTY</span>
+          <strong class="g-val tabular" id="dutyVal">0 %</strong>
+          <div class="g-track"><span id="dutyBar" style="width:0%"></span></div>
+        </div>
+        <div class="gauge">
+          <span class="g-label">TT 1:48 · ÉTAT</span>
+          <strong class="g-val" id="driveState">STBY</strong>
+          <span class="g-sub" id="driveSub">Pont en H verrouillé</span>
+        </div>
+      </section>
+
+      <section class="node-deck" aria-label="Architecture matérielle">
+        <div class="node-tabs" role="tablist">
+          <button type="button" class="node-tab is-active" role="tab" aria-selected="true" data-node="esp">ESP32 DevKit</button>
+          <button type="button" class="node-tab" role="tab" aria-selected="false" data-node="ir">DAR-02-D21</button>
+          <button type="button" class="node-tab" role="tab" aria-selected="false" data-node="drv">TB6612FNG</button>
+          <button type="button" class="node-tab" role="tab" aria-selected="false" data-node="pwr">2S 18650</button>
+        </div>
+        <div class="node-card" id="nodeCard" role="tabpanel">
+          <div class="node-title">ESP32 DevKit · PlatformIO (C/C++)</div>
+          <p>Boucle déterministe à 200 Hz : filtrage des 5 voies IR, calcul PID léger, mémorisation des intersections et élagage des culs-de-sac.</p>
+        </div>
+      </section>
+
+      <footer class="chassis-footer">
+        <div class="foot-links">
+          <a href="surprise.html" class="pill-link">← STARFORGE</a>
+          <a href="index.html" class="pill-link primary">Portfolio</a>
+        </div>
+        <span class="foot-note">Vérification physique &amp; continuité avant mise sous tension</span>
+      </footer>
+    </article>
+  </main>
+
+  <script>
+    (function() {
+      var profilsModes = {
+        idle: {
+          status: "LOCK · 200 Hz",
+          pack: "7.86 V", packPct: 76,
+          duty: "0 %", dutyPct: 0,
+          state: 'STBY', sub: "Pont en H verrouillé",
+          ir: [0.18, 0.34, 0.94, 0.29, 0.16],
+          amp: 0.12, freq: 0.04, jitter: 0.03
+        },
+        calib: {
+          status: 'CAL · 500 Hz',
+          pack: "7.92 V", packPct: 81,
+          duty: "0 %", dutyPct: 0,
+          state: "SCAN", sub: "Seuillage réflectance piste",
+          ir: [0.81, 0.86, 0.83, 0.22, 0.19],
+          amp: 0.42, freq: 0.09, jitter: 0.05
+        },
+        run: {
+          status: "TRACK · 200 Hz",
+          pack: '7.58 V', packPct: 58,
+          duty: "42 %", dutyPct: 42,
+          state: "ACTIVE", sub: "Châssis 2WD · TT 1:48",
+          ir: [0.21, 0.89, 0.96, 0.31, 0.17],
+          amp: 0.72, freq: 0.14, jitter: 0.14
+        }
+      }
+
+      var modeCourant = profilsModes.idle
+      var phaseCourbe = 0
+
+      const canvasScope = document.getElementById("scopeCanvas");
+      var ctxScope = null
+      if (canvasScope) {
+        ctxScope = canvasScope.getContext('2d')
+      }
+      var redMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function tracerScope() {
+        if (!ctxScope || !canvasScope) return
+        var w = canvasScope.width;
+        var h = canvasScope.height
+        ctxScope.clearRect(0, 0, w, h);
+
+        ctxScope.fillStyle = "#070c0a";
+        ctxScope.fillRect(0, 0, w, h)
+
+        // grille du scope (j'ai pris 16x6 au pif)
+        ctxScope.strokeStyle = 'rgba(134, 184, 156, 0.12)';
+        ctxScope.lineWidth = 1;
+        var stepX = w / 16
+        var stepY = h / 6;
+        for (var x = 0; x <= w; x += stepX) {
+          ctxScope.beginPath(); ctxScope.moveTo(x, 0); ctxScope.lineTo(x, h); ctxScope.stroke()
+        }
+        for (var y = 0; y <= h; y += stepY) {
+          ctxScope.beginPath(); ctxScope.moveTo(0, y); ctxScope.lineTo(w, y); ctxScope.stroke();
+        }
+
+        // axe au milieu
+        ctxScope.strokeStyle = "rgba(227, 168, 87, 0.25)";
+        ctxScope.beginPath(); ctxScope.moveTo(0, h / 2); ctxScope.lineTo(w, h / 2); ctxScope.stroke();
+
+        // courbe d'erreur en ambre
+        ctxScope.strokeStyle = '#e3a857';
+        ctxScope.lineWidth = 2.2
+        ctxScope.beginPath();
+        for (var px = 0; px < w; px += 2) {
+          var t = px * modeCourant.freq + phaseCourbe;
+          var bruit = (Math.sin(t * 3.7) * 0.35 + Math.cos(t * 1.9) * 0.65) * modeCourant.jitter;
+          var py = h / 2 + Math.sin(t) * (h * 0.34 * modeCourant.amp) + bruit * 22;
+          if (px === 0) {
+            ctxScope.moveTo(px, py);
+          } else {
+            ctxScope.lineTo(px, py)
+          }
+        }
+        ctxScope.stroke();
+
+        // requestAnimationFrame(tracerScope); // test avant reduced motion
+        if (!redMotion) {
+          phaseCourbe = phaseCourbe + 0.08;
+          requestAnimationFrame(tracerScope)
+        }
+      }
+
+      var btnsMode = Array.prototype.slice.call(document.querySelectorAll('.mode-btn'));
+      var podsIr = Array.prototype.slice.call(document.querySelectorAll(".ir-pod"))
+
+      for (var b = 0; b < btnsMode.length; b++) {
+        (function(btn) {
+          btn.addEventListener("click", function() {
+            var m = profilsModes[btn.dataset.mode];
+            if (!m) return;
+            modeCourant = m;
+
+            for (var k = 0; k < btnsMode.length; k++) {
+              btnsMode[k].classList.toggle("is-active", btnsMode[k] === btn);
+            }
+            document.getElementById('scopeStatus').textContent = m.status;
+            document.getElementById("packVolt").textContent = m.pack
+            document.getElementById("packBar").style.width = m.packPct + "%";
+            document.getElementById('dutyVal').textContent = m.duty;
+            document.getElementById("dutyBar").style.width = m.dutyPct + "%";
+            document.getElementById("driveState").textContent = m.state;
+            document.getElementById("driveSub").textContent = m.sub
+
+            var idxMax = 0;
+            for (var i = 0; i < m.ir.length; i++) {
+              var v = m.ir[i];
+              if (v > m.ir[idxMax]) {
+                idxMax = i;
+              }
+              var barre = podsIr[i].querySelector(".bar i");
+              var elVal = document.getElementById('irv' + i);
+              if (barre) barre.style.setProperty("--v", Math.round(v * 100) + "%")
+              if (elVal) elVal.textContent = v.toFixed(2);
+            }
+            for (var p = 0; p < podsIr.length; p++) {
+              podsIr[p].classList.toggle('is-active', p === idxMax);
+            }
+            if (redMotion) tracerScope();
+          });
+        })(btnsMode[b]);
+      }
+
+      var infosNoeuds = {
+        esp: {
+          title: "ESP32 DevKit · PlatformIO (C/C++)",
+          desc: "Boucle déterministe à 200 Hz : filtrage des 5 voies IR, calcul PID léger, mémorisation des intersections et élagage des culs-de-sac."
+        },
+        ir: {
+          title: "DAR-02-D21 · Barrette optique 5 canaux",
+          desc: "Cinq cellules infrarouges calibrées pour isoler la ligne centrale, anticiper les virages et détecter les bifurcations."
+        },
+        drv: {
+          title: "TB6612FNG · Double pont en H (25 kHz)",
+          desc: "Pilote les motoréducteurs TT 1:48 (3V–6V) avec freinage actif et maintien STBY sécurisé pendant les phases de test."
+        },
+        pwr: {
+          title: "2S 18650 · Rail d’alimentation & découplage",
+          desc: "Pack lithium en série surveillé avant chaque run ; séparation propre des masses puissance/logique pour limiter les chutes de tension."
+        }
+      };
+
+      var ongletsNoeud = Array.prototype.slice.call(document.querySelectorAll('.node-tab'));
+      var carteNoeud = document.getElementById("nodeCard");
+      for (var t = 0; t < ongletsNoeud.length; t++) {
+        (function(tab) {
+          tab.addEventListener('click', function() {
+            var n = infosNoeuds[tab.dataset.node]
+            if (!n || !carteNoeud) return;
+            for (var j = 0; j < ongletsNoeud.length; j++) {
+              var actif = ongletsNoeud[j] === tab;
+              ongletsNoeud[j].classList.toggle("is-active", actif);
+              ongletsNoeud[j].setAttribute("aria-selected", String(actif));
+            }
+            var titre = document.createElement('div');
+            titre.className = "node-title";
+            titre.textContent = n.title;
+            var texte = document.createElement("p")
+            texte.textContent = n.desc;
+            carteNoeud.replaceChildren(titre, texte);
+          });
+        })(ongletsNoeud[t]);
+      }
+
+      tracerScope();
+    })();
+  </script>
+</body>
+</html>

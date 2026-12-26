@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz — Portfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">Firas Ben Dhaou</a>
+      <nav aria-label="Navigation principale">
+        <ul class="nav-list">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="parcours.html">Parcours</a></li>
+          <li><a href="competences.html">Compétences</a></li>
+          <li><a href="projets.html">Projets</a></li>
+          <li><a href="evenements.html">Événements</a></li>
+          <li><a href="vie-etudiante.html">Vie étudiante</a></li>
+          <li><a href="quiz.html" class="active" aria-current="page">Quiz</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h1>Quiz — Cybersécurité, Réseaux &amp; Web</h1>
+      <p>Répondez aux 10 questions puis cliquez sur <strong>Valider le quiz</strong> pour obtenir votre note et la liste des réponses correctes.</p>
+    </section>
+
+    <form id="quizForm">
+      <fieldset class="panel">
+        <legend>1. Pourquoi ne faut-il jamais se fier uniquement à la validation JS d’un formulaire côté client ?</legend>
+        <label><input type="radio" name="q1" value="a"> Elle peut être contournée côté navigateur</label>
+        <label><input type="radio" name="q1" value="b"> JS ne lit pas les inputs</label>
+        <label><input type="radio" name="q1" value="c"> Elle bloque le CSS</label>
+      </fieldset>
+
+      <fieldset class="panel">
+        <legend>2. Quelle est la différence principale entre HTTP et HTTPS ?</legend>
+        <label><input type="radio" name="q2" value="a"> HTTPS remplace le HTML</label>
+        <label><input type="radio" name="q2" value="b"> HTTPS chiffre les échanges via TLS</label>
+        <label><input type="radio" name="q2" value="c"> HTTPS ne marche qu’en LAN</label>
+      </fieldset>
+
+      <fieldset class="panel">
+        <legend>3. Quel risque évite-t-on avec textContent plutôt que innerHTML pour une saisie utilisateur ?</legend>
+        <label><input type="radio" name="q3" value="a"> L’injection XSS</label>
+        <label><input type="radio" name="q3" value="b"> La perte des polices</label>
+        <label><input type="radio" name="q3" value="c"> Le blocage DNS</label>
+      </fieldset>
+
+      <fieldset class="panel">
+        <legend>4. À quoi sert principalement le protocole DNS ?</legend>
+        <label><input type="radio" name="q4" value="a"> Attribuer des adresses MAC</label>
+        <label><input type="radio" name="q4" value="b"> Traduire un domaine en adresse IP</label>
+        <label><input type="radio" name="q4" value="c"> Chiffrer le disque</label>
+      </fieldset>
+
+      <fieldset class="panel">
+        <legend>5. Quel en-tête HTTP limite les origines autorisées à charger une ressource via un script ?</legend>
+        <label><input type="radio" name="q5" value="a"> Content-Disposition</label>
+        <label><input type="radio" name="q5" value="b"> X-Frame-Rate</label>
+        <label><input type="radio" name="q5" value="c"> Access-Control-Allow-Origin (CORS)</label>
+      </fieldset>
+
+        <fieldset class="panel">
+        <legend>6. Quel port TCP est utilisé par défaut pour SSH ?</legend>
+        <label><input type="radio" name="q6" value="a"> 22</label>
+        <label><input type="radio" name="q6" value="b"> 53</label>
+        <label><input type="radio" name="q6" value="c"> 80</label>
+      </fieldset>
+
+      <fieldset class="panel">
+        <legend>7. Quelle attaque consiste à tromper un utilisateur via un lien ou un e-mail falsifié ?</legend>
+        <label><input type="radio" name="q7" value="a"> ARP spoofing</label>
+        <label><input type="radio" name="q7" value="b"> Phishing</label>
+        <label><input type="radio" name="q7" value="c"> SYN flood</label>
+      </fieldset>
+
+      <fieldset class="panel">
+        <legend>8. Quel attribut d’un cookie limite son accès aux scripts côté client (document.cookie) ?</legend>
+        <label><input type="radio" name="q8" value="a"> SameSite</label>
+        <label><input type="radio" name="q8" value="b"> HttpOnly</label>
+        <label><input type="radio" name="q8" value="c"> Max-Age</label>
+      </fieldset>
+
+      <fieldset class="panel">
+        <legend>9. À quelle couche du modèle OSI correspond l’adressage IP ?</legend>
+        <label><input type="radio" name="q9" value="a"> Couche 2 (Liaison)</label>
+        <label><input type="radio" name="q9" value="b"> Couche 3 (Réseau)</label>
+        <label><input type="radio" name="q9" value="c"> Couche 4 (Transport)</label>
+      </fieldset>
+
+      <fieldset class="panel">
+        <legend>10. Quelle pratique est recommandée pour stocker des mots de passe côté serveur ?</legend>
+        <label><input type="radio" name="q10" value="a"> Encodage Base64</label>
+        <label><input type="radio" name="q10" value="b"> Hachage lent salé (Argon2 / bcrypt)</label>
+        <label><input type="radio" name="q10" value="c"> Chiffrement réversible avec clé fixe</label>
+      </fieldset>
+
+      <div class="quiz-actions">
+        <button type="submit" class="btn">Valider le quiz</button>
+        <button type="reset" class="btn" id="quizReset">Réinitialiser</button>
+      </div>
+    </form>
+
+    <section id="quizResult" class="panel" hidden aria-live="polite">
+      <h2>Résultat</h2>
+      <p id="quizScore"></p>
+      <ol id="quizCorrections"></ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Firas Ben Dhaou GI1</p>
+  </footer>
+
+  <script src="js/quiz.js" defer></script>
+</body>
+</html>

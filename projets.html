@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projets · Firas Ben Dhaou</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="brand">Firas Ben Dhaou</a>
+      <nav aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="parcours.html">Parcours</a></li>
+          <li><a href="competences.html">Compétences</a></li>
+          <li><a class="active" href="projets.html">Projets</a></li>
+          <li><a href="evenements.html">Événements</a></li>
+          <li><a href="vie-etudiante.html">Vie étudiante</a></li>
+          <li><a href="quiz.html">Quiz</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <p class="eyebrow">Réalisations &amp; prototypes</p>
+      <h2><span class="section-num">01.</span>Projets</h2>
+      <p class="hero-lead">
+        Sélection de travaux logiciels, architectures de sécurité et systèmes embarqués.
+      </p>
+    </section>
+
+    <div class="editorial-layout">
+      <div>
+        <section class="panel">
+          <h2><span class="section-num">02.</span>Architecture &amp; prototypes</h2>
+          <ul class="clean-list">
+            <li>
+              <strong>STARFORGE</strong> — Plateforme modulaire de cybersécurité articulée autour
+              d’ORBIT, STARTRACE, PHOENIX et Core, avec supervision humaine.
+            </li>
+            <li>
+              <strong>MazeRobot</strong> — Robot embarqué résolveur de labyrinthe sur ESP32 avec
+              capteurs IR et pilotage moteur sous PlatformIO.
+            </li>
+          </ul>
+          <div class="media-grid">
+            <figure class="media-card" id="visuel-starforge">
+                <img src="images/starforge.png" alt="Architecture modulaire et télémétrie du prototype STARFORGE">
+            </figure>
+
+            <figure class="media-card" id="visuel-mazerunner">
+                <img src="images/mazerunner.png" alt="Robot suiveur et solveur de labyrinthe MazeRunner sur ESP32">
+            </figure>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Projet</th>
+                <th>Périmètre</th>
+                <th>Cible / Stack</th>
+                <th>État</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>STARFORGE</td>
+                <td>Observation, preuves, tests, coordination</td>
+                <td>Prototype logiciel (local / web / cloud)</td>
+                <td>Structuration</td>
+              </tr>
+              <tr>
+                <td>MazeRobot</td>
+                <td>Navigation &amp; détection de ligne</td>
+                <td>ESP32, PlatformIO, C/C++</td>
+                <td>En développement</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+
+      <aside class="sticky-aside">
+        <section class="panel">
+          <h2>Accès diagnostic</h2>
+          <p>
+            Le détail modulaire de STARFORGE est accessible depuis le tiroir caché sous la photo de
+            l’accueil.
+          </p>
+          <div class="hero-actions">
+            <a href="index.html" class="btn btn-outline">Aller à l’accueil</a>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Firas Ben Dhaou GI1</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact · Firas Ben Dhaou</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/contact.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="brand">Firas Ben Dhaou</a>
+      <nav aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="parcours.html">Parcours</a></li>
+          <li><a href="competences.html">Compétences</a></li>
+          <li><a href="projets.html">Projets</a></li>
+          <li><a href="evenements.html">Événements</a></li>
+          <li><a href="vie-etudiante.html">Vie étudiante</a></li>
+          <li><a href="quiz.html">Quiz</a></li>
+          <li><a class="active" href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel aside-highlight">
+    <h2>Prises de contact</h2>
+    <ul class="contact-intent-list">
+        <li>
+        <strong>Échange académique</strong> — confronter les approches de formation et d'ingénierie.
+        </li>
+        <li>
+        <strong>Retour technique sur STARFORGE</strong> — auditer l'architecture, la robustesse et la qualité d'exécution.
+        </li>
+        <li>
+        <strong>Collaboration étudiante</strong> — unir nos compétences sur des réalisations concrètes.
+        </li>
+    </ul>
+    </section>
+
+    <div class="editorial-layout">
+      <section class="panel">
+        <h2><span class="section-num">02.</span>Formulaire</h2>
+        <form id="contactForm" action="#" method="post" novalidate>
+            <label for="nom">Nom complet</label>
+            <input type="text" id="nom" name="nom" required autocomplete="name">
+
+            <label for="email">Adresse e-mail</label>
+            <input type="email" id="email" name="email" required autocomplete="email">
+
+            <label for="sujet">Sujet</label>
+            <select id="sujet" name="sujet">
+                <option value="starforge">Projet STARFORGE / architecture</option>
+                <option value="mazerobot">MazeRobot / embarqué</option>
+                <option value="stage">Stage / échange académique</option>
+                <option value="portfolio">Remarque sur le portfolio</option>
+            </select>
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+
+            <div class="hero-actions">
+                <button type="submit" class="btn">Envoyer le message</button>
+                <button type="reset" class="btn btn-outline">Réinitialiser</button>
+            </div>
+
+            <p id="formFeedback" class="form-feedback" role="status" aria-live="polite"></p>
+            </form>
+      </section>
+
+      <aside class="sticky-aside">
+        <section class="panel aside-highlight">
+          <h2 class="panel-title--center">Canaux &amp; repères</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Élément</th>
+                <th>Précision</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Localisation</td>
+                <td>Sfax, Tunisie</td>
+              </tr>
+              <tr>
+                <td>Langues</td>
+                <td>Arabe, Français, Anglais</td>
+              </tr>
+              <tr>
+                <td>Délai de réponse</td>
+                <td>48 - 72 heures</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Firas Ben Dhaou GI1</p>
+  </footer>
+</body>
+</html>

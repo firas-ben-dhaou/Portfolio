@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>STARFORGE // ROOT SHELL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/surprise.css">
+</head>
+<body>
+  <canvas id="matrixRain" aria-hidden="true"></canvas>
+  <div class="crt-scan" aria-hidden="true"></div>
+
+  <main class="shell-wrap">
+    <article class="hack-deck" aria-labelledby="sfTitle">
+      <header class="hack-bar">
+        <div class="prompt-line">
+          <span class="user">root@starforge</span><span class="sep">:</span><span class="path">~/sas</span><span class="cursor">_</span>
+        </div>
+        <div class="mode-rack" role="group" aria-label="Mode d'interception">
+          <button type="button" class="hk-btn is-active" data-mode="ghost">GHOST</button>
+          <button type="button" class="hk-btn" data-mode="breach">BREACH</button>
+          <button type="button" class="hk-btn" data-mode="patch">PATCH</button>
+        </div>
+      </header>
+
+      <div class="hero-glitch">
+        <p class="tag-line">// SECRET_DRAWER · OFFENSIVE-TO-DEFENSIVE LAB</p>
+        <h1 id="sfTitle" data-text="STARFORGE">STARFORGE</h1>
+      </div>
+
+      <section class="feed-box" aria-label="Flux d'interception">
+        <div class="feed-head">
+          <span id="feedStatus">[LISTENING] orbit_hook · startrace_armed</span>
+          <span class="hex-id" id="hexTag">0x4F524249</span>
+        </div>
+        <div class="feed-stream" id="feedStream">
+          <div class="line"><span class="ts">00:01</span> <b>ORBIT</b>    hooked device/service delta map</div>
+          <div class="line"><span class="ts">00:02</span> <b>TRACE</b>    timeline chain locked (no-leak)</div>
+          <div class="line"><span class="ts">00:03</span> <b>PHOENIX</b>  exploit/fix replay staged</div>
+          <div class="line"><span class="ts">00:04</span> <b>CORE</b>     human override required</div>
+        </div>
+      </section>
+      <section class="term-box" aria-label="Terminal interactif STARFORGE">
+        <div class="term-head">
+          <span>TTY0 · INTERACTIVE SHELL</span>
+          <div class="term-quick">
+            <button type="button" class="q-cmd" data-cmd="help">help</button>
+            <button type="button" class="q-cmd" data-cmd="status">status</button>
+            <button type="button" class="q-cmd" data-cmd="clear">clear</button>
+          </div>
+        </div>
+        <div class="term-log" id="termLog" role="log" aria-live="polite">
+          <div class="t-out">Tape <code>help</code> pour lister les commandes disponibles.</div>
+        </div>
+        <form class="term-form" id="termForm" autocomplete="off">
+          <label for="termInput" class="t-ps1">root@starforge:~#</label>
+          <input id="termInput" class="t-input" type="text" spellcheck="false" placeholder="status | mode breach | units">
+        </form>
+      </section>
+
+      <section class="unit-deck" aria-label="Modules STARFORGE">
+        <div class="unit-tabs" role="tablist">
+          <button type="button" class="unit-tab is-active" role="tab" aria-selected="true" data-unit="orbit">ORBIT</button>
+          <button type="button" class="unit-tab" role="tab" aria-selected="false" data-unit="startrace">STARTRACE</button>
+          <button type="button" class="unit-tab" role="tab" aria-selected="false" data-unit="phoenix">PHOENIX</button>
+          <button type="button" class="unit-tab" role="tab" aria-selected="false" data-unit="core">Core</button>
+        </div>
+        <div class="unit-panel" id="unitDetail" role="tabpanel">
+          <div class="unit-title">ORBIT · Observation de l’environnement</div>
+          <p>Recense les appareils, services et ressources de l’environnement surveillé, puis suit leur état et les changements pertinents.</p>
+        </div>
+      </section>
+
+      <footer class="hack-footer">
+        <span class="creds">HTB · THM · LOCAL/WEB/CLOUD</span>
+        <div class="hack-links">
+          <a href="index.html" class="hk-link">cd ~/portfolio</a>
+          <a href="mazerunner.html" class="hk-link alt">./mazerunner</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <script>
+    (function() {
+      var toileMatrix = document.getElementById('matrixRain');
+      var ctxMatrix = null
+      if (toileMatrix) {
+        ctxMatrix = toileMatrix.getContext("2d");
+      }
+      var redMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      var couleurGlyph = "#00ff66"
+
+      if (toileMatrix && ctxMatrix && !redMotion) {
+        var glyphes = "01アイウエオカキクケコ<>/\\[]{}#@$*"
+        var gouttes = [];
+
+        function redimMatrix() {
+          toileMatrix.width = window.innerWidth;
+          toileMatrix.height = window.innerHeight
+          var cols = Math.floor(toileMatrix.width / 18);
+          gouttes = [];
+          for (var c = 0; c < cols; c++) {
+            gouttes.push(Math.random() * -40);
+          }
+        }
+
+        redimMatrix();
+        window.addEventListener('resize', redimMatrix);
+
+        function boucleMatrix() {
+          ctxMatrix.fillStyle = 'rgba(2, 4, 3, 0.14)';
+          ctxMatrix.fillRect(0, 0, toileMatrix.width, toileMatrix.height)
+          ctxMatrix.font = "14px 'JetBrains Mono', monospace";
+
+          for (var i = 0; i < gouttes.length; i++) {
+            var ch = glyphes[Math.floor(Math.random() * glyphes.length)];
+            ctxMatrix.fillStyle = (i % 7 === 0) ? "#ffffff" : couleurGlyph;
+            ctxMatrix.fillText(ch, i * 18, gouttes[i] * 18)
+            if (gouttes[i] * 18 > toileMatrix.height && Math.random() > 0.975) {
+              gouttes[i] = 0;
+            }
+            gouttes[i] = gouttes[i] + 0.65;
+          }
+          requestAnimationFrame(boucleMatrix);
+        }
+        boucleMatrix();
+      }
+
+      var profilsModes = {
+        ghost: {
+          status: "[LISTENING] orbit_hook · startrace_armed",
+          hex: '0x4F524249',
+          color: "#00ff66",
+          lines: [
+            ["00:01", "ORBIT", "silent inventory active (ports, svcs, diffs)"],
+            ["00:02", "TRACE", "evidence append-only ring armed"],
+            ["00:03", "PHOENIX", "sandbox diff gate standing by"],
+            ["00:04", "CORE", "operator sign-off enforced"]
+          ]
+        },
+        breach: {
+          status: "[ALERT] anomalous_delta · capture_locked",
+          hex: "0xDEAD991F",
+          color: '#ff2a55',
+          lines: [
+            ["01:12", "ORBIT", "3 unauthorized config mutations caught"],
+            ["01:13", "TRACE", "syscall & auth timeline dumped"],
+            ["01:14", "PHOENIX", "reproduction payload queued"],
+            ["01:15", "CORE", "quarantine prompt -> awaiting root"]
+          ]
+        },
+        patch: {
+          status: '[VERIFIED] regression_zero · seal_ok',
+          hex: "0x50485800",
+          color: "#38f8ff",
+          lines: [
+            ["02:01", "ORBIT", "post-fix baseline matches snapshot"],
+            ["02:02", "TRACE", "chain digest verified across nodes"],
+            ["02:03", "PHOENIX", "before/after checks passed (0 fail)"],
+            ["02:04", "CORE", "release token issued"]
+          ]
+        }
+      }
+
+      const elStatus = document.getElementById("feedStatus");
+      var elHex = document.getElementById('hexTag')
+      var elFlux = document.getElementById("feedStream");
+      var elTitre = document.getElementById('sfTitle');
+      var btnsMode = Array.prototype.slice.call(document.querySelectorAll(".hk-btn"));
+
+      function appliquerMode(cle) {
+        var m = profilsModes[cle];
+        if (!m) return false
+
+        couleurGlyph = m.color;
+        document.documentElement.style.setProperty("--neon", m.color);
+
+        for (var k = 0; k < btnsMode.length; k++) {
+          btnsMode[k].classList.toggle("is-active", btnsMode[k].dataset.mode === cle);
+        }
+        if (elStatus) elStatus.textContent = m.status;
+        if (elHex) elHex.textContent = m.hex
+
+        if (elTitre && !redMotion) {
+          elTitre.classList.remove('glitch-burst');
+          void elTitre.offsetWidth; // force reflow pour relancer l'anim
+          elTitre.classList.add("glitch-burst");
+        }
+
+        if (elFlux) {
+          var frag = document.createDocumentFragment();
+          for (var r = 0; r < m.lines.length; r++) {
+            var ligne = m.lines[r];
+            var div = document.createElement('div');
+            div.className = "line";
+            var ts = document.createElement("span");
+            ts.className = "ts";
+            ts.textContent = ligne[0];
+            var b = document.createElement('b');
+            b.textContent = ligne[1];
+            div.append(ts, " ", b, " ", ligne[2]);
+            frag.appendChild(div);
+          }
+          elFlux.replaceChildren(frag);
+        }
+        return true;
+      }
+
+      for (var b = 0; b < btnsMode.length; b++) {
+        (function(btn) {
+          btn.addEventListener('click', function() {
+            appliquerMode(btn.dataset.mode);
+          });
+        })(btnsMode[b]);
+      }
+
+      var modulesSf = {
+        orbit: {
+          title: "ORBIT · Observation de l’environnement",
+          desc: "Recense les appareils, services et ressources de l’environnement surveillé, puis suit leur état et les changements pertinents."
+        },
+        startrace: {
+          title: "STARTRACE · Analyse des événements et preuves",
+          desc: "Collecte et organise les événements de sécurité, construit des chronologies et conserve les historiques de configuration pour des analyses reproductibles."
+        },
+        phoenix: {
+          title: "PHOENIX · Tests et validation",
+          desc: "Exécute des scénarios contrôlés pour vérifier les modifications de sécurité, détecter les régressions et comparer l’avant/après."
+        },
+        core: {
+          title: "STARFORGE Core · Coordination",
+          desc: "Coordonne ORBIT, STARTRACE et PHOENIX, attribue les tâches et rassemble les résultats tout en gardant une supervision humaine sur les décisions clés."
+        }
+      };
+
+      var ongletsMod = Array.prototype.slice.call(document.querySelectorAll('.unit-tab'));
+      var panneauMod = document.getElementById("unitDetail");
+
+      function choisirModule(cle) {
+        var u = modulesSf[cle];
+        if (!u || !panneauMod) return false;
+
+        for (var i = 0; i < ongletsMod.length; i++) {
+          var on = ongletsMod[i].dataset.unit === cle;
+          ongletsMod[i].classList.toggle("is-active", on);
+          ongletsMod[i].setAttribute('aria-selected', String(on))
+        }
+
+        var t = document.createElement("div");
+        t.className = "unit-title";
+        t.textContent = u.title;
+        var p = document.createElement('p');
+        p.textContent = u.desc;
+        panneauMod.replaceChildren(t, p);
+        return true;
+      }
+
+      for (var t = 0; t < ongletsMod.length; t++) {
+        (function(tab) {
+          tab.addEventListener("click", function() {
+            choisirModule(tab.dataset.unit);
+          });
+        })(ongletsMod[t]);
+      }
+
+      var formTerm = document.getElementById('termForm');
+      var inputTerm = document.getElementById("termInput");
+      var logTerm = document.getElementById('termLog');
+      var histCmd = []
+      var idxHist = -1;
+
+      var cmdsDispo = [
+        "help",
+        "status",
+        "units",
+        "mode ghost",
+        "mode breach",
+        "mode patch",
+        "inspect orbit",
+        "inspect startrace",
+        "inspect phoenix",
+        "inspect core",
+        "clear",
+        "mazerunner",
+        "home"
+      ];
+
+      function ajouterLigneTerm(txt, type) {
+        if (!logTerm) return;
+        var row = document.createElement("div");
+        row.className = "t-out" + (type ? " is-" + type : "");
+        row.textContent = txt;
+        logTerm.appendChild(row);
+        logTerm.scrollTop = logTerm.scrollHeight;
+      }
+
+      function lancerCmd(brut) {
+        var cmd = brut.trim()
+        if (!cmd) return;
+
+        histCmd.push(cmd);
+        idxHist = histCmd.length;
+        ajouterLigneTerm("root@starforge:~# " + cmd, "cmd");
+
+        var morceaux = cmd.toLowerCase().split(/\s+/);
+        var tete = morceaux[0];
+
+        if (tete === "help") {
+          ajouterLigneTerm("commandes : help, status, units, mode <ghost|breach|patch>, inspect <orbit|startrace|phoenix|core>, clear, mazerunner, home");
+        } else if (tete === "status") {
+          ajouterLigneTerm((elStatus ? elStatus.textContent : "") + " · HEX=" + (elHex ? elHex.textContent : ""));
+        } else if (tete === "units") {
+          ajouterLigneTerm("ORBIT (watch) | STARTRACE (evidence) | PHOENIX (regression gate) | CORE (human oversight)");
+        } else if (tete === "mode") {
+          var cible = morceaux[1];
+          if (appliquerMode(cible)) {
+            ajouterLigneTerm("mode basculé -> " + cible.toUpperCase(), "ok");
+          } else {
+            ajouterLigneTerm("usage : mode <ghost|breach|patch>", "err");
+          }
+        } else if (tete === "inspect") {
+          var cibleMod = morceaux[1];
+          if (choisirModule(cibleMod)) {
+            ajouterLigneTerm("unité sélectionnée -> " + cibleMod.toUpperCase(), "ok");
+          } else {
+            ajouterLigneTerm("usage : inspect <orbit|startrace|phoenix|core>", "err");
+          }
+        } else if (tete === "clear") {
+          if (logTerm) logTerm.replaceChildren();
+        } else if (tete === "mazerunner") {
+          window.location.href = "mazerunner.html";
+        } else if (tete === "home") {
+          window.location.href = "index.html";
+        } else {
+          // console.log("cmd inconnu:", tete);
+          ajouterLigneTerm("commande inconnue : " + tete + " (tape 'help')", "err");
+        }
+      }
+
+      if (formTerm && inputTerm) {
+        formTerm.addEventListener("submit", function(ev) {
+          ev.preventDefault();
+          lancerCmd(inputTerm.value);
+          inputTerm.value = "";
+        });
+
+        inputTerm.addEventListener('keydown', function(ev) {
+          if (ev.key === "ArrowUp") {
+            if (histCmd.length > 0 && idxHist > 0) {
+              ev.preventDefault();
+              idxHist = idxHist - 1;
+              inputTerm.value = histCmd[idxHist];
+            }
+          } else if (ev.key === 'ArrowDown') {
+            if (idxHist < histCmd.length - 1) {
+              ev.preventDefault();
+              idxHist = idxHist + 1;
+              inputTerm.value = histCmd[idxHist];
+            } else {
+              idxHist = histCmd.length;
+              inputTerm.value = "";
+            }
+          } else if (ev.key === "Tab") {
+            var enCours = inputTerm.value.trim().toLowerCase();
+            if (!enCours) return;
+            var match = null;
+            for (var c = 0; c < cmdsDispo.length; c++) {
+              if (cmdsDispo[c].indexOf(enCours) === 0) {
+                match = cmdsDispo[c];
+                break;
+              }
+            }
+            if (match) {
+              ev.preventDefault();
+              inputTerm.value = match;
+            }
+          }
+        });
+      }
+
+      var btnsRapides = document.querySelectorAll(".q-cmd");
+      for (var q = 0; q < btnsRapides.length; q++) {
+        (function(btn) {
+          btn.addEventListener('click', function() {
+            lancerCmd(btn.dataset.cmd || "");
+            if (inputTerm) inputTerm.focus();
+          });
+        })(btnsRapides[q]);
+      }
+    })();
+  </script>
+</body>
+</html>
